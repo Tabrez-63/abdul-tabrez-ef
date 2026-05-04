@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Abdul Tabrez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Mono:wght@300;400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#08090f;--bg2:#0c0e18;--bg3:#101320;
+  --gold:#c4965a;--gold-dim:#7a5c34;--gold-faint:rgba(196,150,90,.07);--gold-line:rgba(196,150,90,.18);
+  --white:#eceae3;--g1:#8e8b84;--g2:#5a5854;--g3:#252420;
+  --border:rgba(236,234,227,.06);
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--white);font-family:'Outfit',sans-serif;font-weight:300;line-height:1.7;overflow-x:hidden}
+::selection{background:var(--gold-faint);color:var(--gold)}
+
+nav{position:fixed;top:0;left:0;right:0;z-index:200;padding:1.6rem 5rem;display:flex;justify-content:space-between;align-items:center;transition:all .35s ease}
+nav.s{background:rgba(8,9,15,.92);backdrop-filter:blur(14px);padding:1rem 5rem;border-bottom:1px solid var(--border)}
+.nl{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:400;letter-spacing:.06em;color:var(--white);text-decoration:none}
+.nr{display:flex;gap:2.5rem;list-style:none}
+.nr a{font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--g1);text-decoration:none;transition:color .2s}
+.nr a:hover{color:var(--gold)}
+
+.hero{min-height:100vh;display:flex;align-items:center;padding:9rem 5rem 6rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse 55% 55% at 72% 48%,rgba(196,150,90,.05) 0%,transparent 70%),radial-gradient(ellipse 35% 50% at 15% 85%,rgba(196,150,90,.03) 0%,transparent 65%);pointer-events:none}
+.vr{position:absolute;right:5rem;top:0;bottom:0;width:1px;background:var(--border)}
+.vrl{position:absolute;right:5.7rem;top:50%;transform:translateY(-50%);font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.14em;color:var(--g2);writing-mode:vertical-rl}
+.hi{max-width:860px}
+.eye{font-family:'DM Mono',monospace;font-size:.64rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:2.5rem;opacity:0;animation:fu .7s ease .15s forwards}
+h1.name{font-family:'Cormorant Garamond',serif;font-size:clamp(3.8rem,9vw,7.5rem);font-weight:300;line-height:.95;letter-spacing:-.01em;margin-bottom:2.2rem;opacity:0;animation:fu .7s ease .3s forwards}
+h1.name em{color:var(--gold);font-style:normal}
+.hl{font-size:clamp(1.1rem,2.2vw,1.45rem);font-weight:300;line-height:1.5;color:var(--white);max-width:640px;margin-bottom:1.2rem;opacity:0;animation:fu .7s ease .5s forwards}
+.sub{font-size:.88rem;color:var(--g1);max-width:480px;margin-bottom:3.5rem;line-height:1.85;opacity:0;animation:fu .7s ease .65s forwards}
+.tags{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:3rem;opacity:0;animation:fu .7s ease .78s forwards}
+.tag{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;padding:.3rem .85rem;border:1px solid var(--gold-line);color:var(--g1)}
+.ctas{display:flex;gap:1rem;flex-wrap:wrap;opacity:0;animation:fu .7s ease .9s forwards}
+.bp{display:inline-block;padding:.8rem 2rem;background:var(--gold);color:var(--bg);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;text-decoration:none;transition:all .2s}
+.bp:hover{background:#d4a86a}
+.bg{display:inline-block;padding:.8rem 2rem;border:1px solid var(--gold-line);color:var(--g1);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;transition:all .2s}
+.bg:hover{border-color:var(--gold);color:var(--gold)}
+
+section{padding:8rem 5rem}
+.sl{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-dim);margin-bottom:.6rem}
+.sd{width:1.4rem;height:1px;background:var(--gold-dim);margin-bottom:2.8rem}
+h2.st{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.8vw,3rem);font-weight:400;line-height:1.2;margin-bottom:3rem}
+
+#think{background:var(--bg2);border-top:1px solid var(--border)}
+.tg{display:grid;grid-template-columns:1fr 2fr;gap:6rem;max-width:1100px;margin:0 auto}
+.ts{position:sticky;top:8rem;align-self:start}
+.tb p{font-size:.93rem;color:var(--g1);line-height:2;margin-bottom:1.6rem}
+.tb p strong{color:var(--white);font-weight:400}
+.pq{border-left:2px solid var(--gold);padding-left:1.5rem;margin:2.5rem 0;font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:300;font-style:italic;color:var(--white);line-height:1.55}
+.ticker{margin:3rem 0;padding:1.4rem 2rem;border:1px solid var(--gold-line);background:var(--gold-faint);display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.tn{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--gold);line-height:1;margin-bottom:.3rem}
+.tl{font-size:.72rem;color:var(--g2);line-height:1.4}
+
+#moves{border-top:1px solid var(--border)}
+.mi{max-width:1000px;margin:0 auto}
+.ml{display:flex;flex-direction:column}
+.move{display:grid;grid-template-columns:3.5rem 1fr auto;gap:1.5rem;align-items:start;padding:2rem 0;border-bottom:1px solid var(--border)}
+.mn{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;color:var(--gold-dim);padding-top:.15rem}
+.mt{font-size:1rem;font-weight:400;color:var(--white);margin-bottom:.4rem}
+.md{font-size:.82rem;color:var(--g1);line-height:1.75}
+.ms{font-family:'DM Mono',monospace;font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;padding:.25rem .65rem;border:1px solid var(--gold-line);color:var(--gold-dim);white-space:nowrap;margin-top:.1rem}
+
+#beliefs{background:var(--bg2);border-top:1px solid var(--border)}
+.bi2{max-width:720px;margin:0 auto}
+.bl{display:flex;align-items:baseline;gap:1.5rem;padding:1.7rem 0;border-bottom:1px solid var(--border);opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.bl.v{opacity:1;transform:translateY(0)}
+.bix{font-family:'DM Mono',monospace;font-size:.58rem;color:var(--gold-dim);min-width:2rem;flex-shrink:0}
+.bt{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,2vw,1.3rem);font-weight:300;color:var(--white);line-height:1.5}
+
+#toward{border-top:1px solid var(--border)}
+.twi{max-width:1000px;margin:0 auto}
+.twb{display:grid;grid-template-columns:1.3fr 1fr;gap:6rem;align-items:start}
+.twt p{font-size:.93rem;color:var(--g1);line-height:2;margin-bottom:1.4rem}
+.twt p strong{color:var(--white);font-weight:400}
+.pillars{display:flex;flex-direction:column}
+.pillar{padding:1.25rem 0;border-bottom:1px solid var(--border)}
+.pl{font-family:'DM Mono',monospace;font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.3rem}
+.pd{font-size:.78rem;color:var(--g2);line-height:1.6}
+
+#ef{background:var(--bg2);border-top:1px solid var(--border)}
+.efi{max-width:720px;margin:0 auto}
+.efb p{font-size:.93rem;color:var(--g1);line-height:2;margin-bottom:1.4rem}
+.efb p strong{color:var(--white);font-weight:400}
+.efc{margin-top:3rem;padding:2.2rem 2.5rem;border:1px solid var(--gold-line);background:var(--gold-faint)}
+.efc p{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-weight:300;font-style:italic;color:var(--white);line-height:1.65;margin:0}
+
+footer{padding:3.5rem 5rem;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:flex-end;gap:2rem}
+.fn{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:300;margin-bottom:.3rem}
+.floc{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.12em;color:var(--g2);margin-bottom:.2rem}
+.ftag{font-size:.78rem;color:var(--g2);line-height:1.5;max-width:280px}
+.flinks{display:flex;gap:2rem;list-style:none;flex-wrap:wrap;justify-content:flex-end}
+.flinks a{font-family:'DM Mono',monospace;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--g2);text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--gold)}
+
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+.r{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.r.v{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){
+  nav,section,footer{padding-left:1.8rem;padding-right:1.8rem}
+  nav.s{padding-left:1.8rem;padding-right:1.8rem}
+  .hero{padding:8rem 1.8rem 5rem}
+  .tg,.twb{grid-template-columns:1fr;gap:2.5rem}
+  .ts{position:static}
+  .move{grid-template-columns:2.5rem 1fr;gap:1rem}
+  .ms{display:none}
+  .ticker{grid-template-columns:1fr 1fr}
+  .vr,.vrl{display:none}
+  footer{flex-direction:column;align-items:flex-start}
+  .flinks{justify-content:flex-start}
+}
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nl">Abdul Tabrez</a>
+  <ul class="nr">
+    <li><a href="#think">How I Think</a></li>
+    <li><a href="#moves">What I Built</a></li>
+    <li><a href="#toward">Where I'm Going</a></li>
+    <li><a href="#ef">Why EF</a></li>
+  </ul>
+</nav>
+
+<div class="hero" id="home">
+  <div class="vr"></div>
+  <div class="vrl">Mysore · India · 2025</div>
+  <div class="hi">
+    <p class="eye">AI Engineer &nbsp;·&nbsp; High-Agency Operator &nbsp;·&nbsp; Builder</p>
+    <h1 class="name">Abdul<br><em>Tabrez</em></h1>
+    <p class="hl">I don't wait for the right conditions.<br>I use what's in front of me and move.</p>
+    <p class="sub">AI Engineer from IIT Jodhpur. Based in Mysore, 140 km from Bangalore. I find leverage in systems other people have written off — and build fast.</p>
+    <div class="tags">
+      <span class="tag">AI × Education</span>
+      <span class="tag">Systems Design</span>
+      <span class="tag">Human Performance</span>
+      <span class="tag">IIT Jodhpur</span>
+      <span class="tag">Speed of Execution</span>
+    </div>
+    <div class="ctas">
+      <a href="#think" class="bp">How I Think</a>
+      <a href="#ef" class="bg">Why EF</a>
+    </div>
+  </div>
+</div>
+
+<section id="think">
+  <div class="tg">
+    <div class="ts r">
+      <p class="sl">Origin</p>
+      <div class="sd"></div>
+      <h2 class="st">How I<br>Think</h2>
+      <p style="font-size:.8rem;color:var(--g2);line-height:1.85">I didn't learn to think in a classroom. I learned it from a bicycle that needed fixing — and from realising no one was going to hand me better tools.</p>
+    </div>
+    <div class="tb r">
+      <p>I grew up repairing bicycles. Not as a hobby — as a way of understanding how things work. Before I ever saw the word <strong>"friction"</strong> in a textbook, I had already felt it in my hands. Before I studied force and balance formally, I had tuned both through trial and error on real machines.</p>
+      <p>When I encountered physics in school, it didn't feel like learning something new. It felt like being handed <strong>a formal language for things I already understood</strong>. That pattern — intuition first, framework second — is still how I operate. I rarely wait for the theory before I start building.</p>
+      <div class="pq">"Move with what you have. Build the map while you walk."</div>
+      <p>Teaching physics sharpened something else: <strong>compression</strong>. When a student is confused and staring at you, you can't hide behind complexity. You have to reduce a system to its essential parts without losing what makes it true. That discipline — cutting to the core — is what I apply to every problem I touch.</p>
+      <p>I got to teach in high schools without the standard formal qualification — because the results spoke before the credentials did. <strong>That's the approach I take everywhere.</strong> Don't ask for permission. Demonstrate first. Get the results. The paperwork follows.</p>
+      <p>When I took over my sister's coaching centre three months ago, I had no budget, no brand, and a 12-year-old institution running on inertia. Most people would have spent months planning a proper setup. <strong>I started executing on day one.</strong></p>
+      <div class="ticker r">
+        <div>
+          <div class="tn">90</div>
+          <div class="tl">Days from zero to #1 coaching centre in Mysore</div>
+        </div>
+        <div>
+          <div class="tn">₹0</div>
+          <div class="tl">Paid acquisition budget used</div>
+        </div>
+        <div>
+          <div class="tn">10</div>
+          <div class="tl">Max seats per batch — demand still exceeds supply</div>
+        </div>
+      </div>
+      <p>The coaching centre is not the story. <strong>How I built it is the story.</strong> The thinking behind it — seeing leverage, moving fast, turning constraints into advantages — that's the pattern I apply to everything. That's what I'm bringing to EF.</p>
+    </div>
+  </div>
+</section>
+
+<section id="moves">
+  <div class="mi">
+    <div class="r" style="margin-bottom:4rem">
+      <p class="sl">Execution Log</p>
+      <div class="sd"></div>
+      <h2 class="st">The 7 Moves<br>That Changed Everything</h2>
+      <p style="font-size:.88rem;color:var(--g1);max-width:560px;line-height:1.85">No budget. No agency. No outside help. Here's exactly what I did — and the leverage logic behind each move.</p>
+    </div>
+    <div class="ml r">
+      <div class="move">
+        <span class="mn">01</span>
+        <div>
+          <p class="mt">Built the digital presence from scratch — before anything else</p>
+          <p class="md">Before changing anything on the ground, I built a website. Not because we needed it immediately — but because every subsequent move would need somewhere credible to land. Infrastructure before outreach. Signal before reach.</p>
+        </div>
+        <span class="ms">Foundation</span>
+      </div>
+      <div class="move">
+        <span class="mn">02</span>
+        <div>
+          <p class="mt">Mapped every existing connection and activated them with a specific ask</p>
+          <p class="md">I didn't go looking for new networks. I listed every relationship already available — parents, alumni, teachers, local school contacts — and activated each one deliberately. Leverage what you already have before looking for what you don't.</p>
+        </div>
+        <span class="ms">Network Leverage</span>
+      </div>
+      <div class="move">
+        <span class="mn">03</span>
+        <div>
+          <p class="mt">Ran free AI workshops at schools to build a warm pipeline</p>
+          <p class="md">AI workshops for school students cost almost nothing to run — but they positioned the centre as forward-thinking, built genuine goodwill with students and teachers, and created a direct pipeline of people who trusted us before they ever applied. Demand generation disguised as value creation.</p>
+        </div>
+        <span class="ms">Demand Generation</span>
+      </div>
+      <div class="move">
+        <span class="mn">04</span>
+        <div>
+          <p class="mt">Made entry feel hard — introduced a formal entrance exam</p>
+          <p class="md">Most coaching centres beg students to join. I made joining feel like an achievement. The entrance exam changed the psychology of the institution overnight. Students who passed were invested. Students who didn't wanted to earn it. Scarcity is a feature, not a limitation.</p>
+        </div>
+        <span class="ms">Perceived Value</span>
+      </div>
+      <div class="move">
+        <span class="mn">05</span>
+        <div>
+          <p class="mt">Ran in-person interviews for every admitted student</p>
+          <p class="md">The interview wasn't just a filter — it was a signal to every student and parent that this place takes itself seriously. It also let me understand each person before they ever sat in a classroom. Better intake data means better outcomes downstream.</p>
+        </div>
+        <span class="ms">Trust Architecture</span>
+      </div>
+      <div class="move">
+        <span class="mn">06</span>
+        <div>
+          <p class="mt">Gave every admitted student an institutional email ID</p>
+          <p class="md">Institutional email IDs are genuinely rare in Mysore — normal schools and colleges don't provide them. For a student from a mid-tier city, receiving an @institution address felt like belonging to something serious. A small technical move with outsized psychological impact on perceived status.</p>
+        </div>
+        <span class="ms">Identity Signal</span>
+      </div>
+      <div class="move">
+        <span class="mn">07</span>
+        <div>
+          <p class="mt">Capped seats at 10. Turned supply into permanent leverage.</p>
+          <p class="md">I deliberately limited intake to 10 students per batch — not because I couldn't handle more, but because scarcity forces quality, creates urgency, and makes the waiting list an asset. Today more students want in than I let in. The cap is a design decision, not a constraint.</p>
+        </div>
+        <span class="ms">Controlled Scarcity</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="beliefs">
+  <div class="bi2">
+    <div class="r" style="margin-bottom:4rem">
+      <p class="sl">Principles</p>
+      <div class="sd"></div>
+      <h2 class="st">What I<br>Operate By</h2>
+    </div>
+    <div>
+      <div class="bl"><span class="bix">01</span><p class="bt">Speed beats perfection. A working system on day one beats a perfect system on day ninety.</p></div>
+      <div class="bl"><span class="bix">02</span><p class="bt">Leverage beats effort. Find the constraint. Remove it. Everything else accelerates.</p></div>
+      <div class="bl"><span class="bix">03</span><p class="bt">Demonstrate, don't ask permission. Results change conversations faster than credentials do.</p></div>
+      <div class="bl"><span class="bix">04</span><p class="bt">Constraints are design inputs. No budget, no brand, no network — each forces a more creative solution.</p></div>
+      <div class="bl"><span class="bix">05</span><p class="bt">If the system depends on you being in the room, it is not a system. It is a job.</p></div>
+      <div class="bl"><span class="bix">06</span><p class="bt">AI should increase human capability — not replace the thinking that matters.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="toward">
+  <div class="twi">
+    <div class="r" style="margin-bottom:4rem">
+      <p class="sl">Direction</p>
+      <div class="sd"></div>
+      <h2 class="st">Where I'm<br>Building Toward</h2>
+    </div>
+    <div class="twb">
+      <div class="twt r">
+        <p>The coaching centre proved one thing clearly: <strong>education systems can be redesigned from first principles</strong>, and when they are, the results are disproportionate to the effort and resource put in.</p>
+        <p>But the centre is a proof of concept, not a destination. I'm not trying to build a better coaching centre. I'm trying to build the system that <strong>makes the coaching centre obsolete</strong>.</p>
+        <p>The real problem I want to solve: most people never reach the ceiling of their actual capability — not because they lack intelligence, but because the systems around them are built for average throughput, not individual performance.</p>
+        <p>AI changes what's possible here. A system that adapts in real time to how a specific person learns, where they get stuck, what motivates them — that's an engineering problem. And the centre gave me a live environment to understand what that system actually needs to do.</p>
+        <p>That is the company I want to build: <strong>AI-native infrastructure for human performance</strong> — not another content platform, but a system that makes individual humans demonstrably more capable, faster, with evidence of it.</p>
+      </div>
+      <div class="pillars r">
+        <div class="pillar"><p class="pl">Adaptive AI</p><p class="pd">Systems that adjust to the individual in real time — not averaged-down curricula delivered at scale.</p></div>
+        <div class="pillar"><p class="pl">Human Performance</p><p class="pd">Measurable improvement in how a person thinks, learns, and executes — not just what they know.</p></div>
+        <div class="pillar"><p class="pl">Cognitive Leverage</p><p class="pd">Tools that make an individual 10× more capable. Not more informed. More capable.</p></div>
+        <div class="pillar"><p class="pl">Skill Over Degree</p><p class="pd">Performance-based development independent of institutional validation.</p></div>
+        <div class="pillar"><p class="pl">Systems That Scale</p><p class="pd">Built to operate without the founder in the room — from day one.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ef">
+  <div class="efi">
+    <div class="r" style="margin-bottom:3rem">
+      <p class="sl">Application</p>
+      <div class="sd"></div>
+      <h2 class="st">Why EF</h2>
+    </div>
+    <div class="efb r">
+      <p>EF funds people before the company exists. That one sentence is the only reason this programme is interesting to me — because my strongest asset right now is not a fixed product. It's the way I think and move.</p>
+      <p>In 90 days, with no budget and no brand, I took a legacy coaching centre and made it the most in-demand institution in my city. I did it by <strong>seeing leverage where others saw limitation</strong> — and by executing before I had everything figured out. That is not a one-time result. It is how I operate.</p>
+      <p>I am 140 km from Bangalore. I have no co-founder yet. I have no institutional backing or external funding. What I have is <strong>an unusually high speed of learning, a systems instinct built over years, and a demonstrated ability to build from scratch</strong> — in domains that sit exactly at the intersection EF cares about most.</p>
+      <p>The right founder for a hard problem is not always the one with the most resources. It's the one who has <strong>already proven they do more with less</strong> — and keeps going regardless of what the setup looks like.</p>
+      <p>EF Bangalore is where I compound this edge. Not because I need validation. Because the density, pressure, and access there will accelerate what I'm already doing — by orders of magnitude.</p>
+      <div class="efc">
+        <p>"Whether or not this cohort works out — I will be part of EF at some point. That's not confidence for the sake of it. That's pattern recognition applied honestly to myself."</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <p class="fn">Abdul Tabrez</p>
+    <p class="floc">Mysore, India &nbsp;·&nbsp; 140 km from Bangalore</p>
+    <p class="ftag">Building AI systems for learning and human performance.</p>
+  </div>
+  <ul class="flinks">
+    <li><a href="mailto:your@email.com">Email</a></li>
+    <li><a href="https://linkedin.com/in/abdultabrez" target="_blank">LinkedIn</a></li>
+    <li><a href="https://x.com/abdultabrez" target="_blank">X</a></li>
+    <li><a href="https://github.com/abdultabrez" target="_blank">GitHub</a></li>
+  </ul>
+</footer>
+
+<script>
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('s',scrollY>60));
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')}),{threshold:.1});
+document.querySelectorAll('.r,.bl').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
